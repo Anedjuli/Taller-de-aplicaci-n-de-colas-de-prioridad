@@ -1,0 +1,58 @@
+**ESTIMACIÓN DE COMPLEJIDAD – COLA DE PRIORIDAD CON HEAP**
+
+En este proyecto se implementa una cola de prioridad utilizando una estructura de datos Heap (montículo), la cual puede comportarse como max-heap o min-heap dependiendo del criterio de ordenamiento.
+
+---
+
+**1. Agregar elemento (add)**
+Complejidad: **O(log n)**
+Justificación:
+El elemento se inserta al final del arreglo (posición hoja) y luego se realiza un proceso de “siftUp” (flotar hacia arriba) para restaurar la propiedad del heap. En el peor caso, el elemento sube desde una hoja hasta la raíz, recorriendo la altura del árbol (log n).
+
+---
+
+**2. Retornar elemento máximo/mínimo (peek)**
+Complejidad: **O(1)**
+Justificación:
+El elemento de mayor o menor prioridad siempre se encuentra en la raíz del heap, por lo que acceder a él es inmediato.
+
+---
+
+**3. Retirar elemento máximo/mínimo (poll)**
+Complejidad: **O(log n)**
+Justificación:
+Se elimina la raíz, se reemplaza por el último elemento y luego se realiza “siftDown” (hundir hacia abajo) para restaurar la propiedad del heap. En el peor caso, el elemento recorre desde la raíz hasta una hoja.
+
+---
+
+**4. Mover el último elemento hacia arriba (siftUp)**
+Complejidad: **O(log n)**
+Justificación:
+El elemento puede subir como máximo la altura del árbol binario completo, la cual es logarítmica respecto al número de elementos.
+
+---
+
+**5. Mover la raíz hacia abajo (siftDown)**
+Complejidad: **O(log n)**
+Justificación:
+El elemento puede descender como máximo hasta una hoja, recorriendo la altura del heap.
+
+---
+
+**6. Ordenamiento por precio (uso de max-heap)**
+Complejidad: **O(n log n)**
+Justificación:
+Se insertan n elementos en el heap (cada inserción cuesta O(log n)) y luego se extraen uno a uno (cada extracción también cuesta O(log n)).
+Total: n inserciones + n extracciones → O(n log n).
+
+---
+
+**7. Ordenamiento por cercanía (uso de min-heap)**
+Complejidad: **O(n log n)**
+Justificación:
+Se aplica el mismo proceso que en el caso anterior, pero utilizando un min-heap para priorizar los pedidos más cercanos.
+
+---
+
+**Conclusión**
+El uso de heaps permite manejar eficientemente colas de prioridad, garantizando operaciones de inserción y eliminación en tiempo logarítmico, lo cual es óptimo para este tipo de problemas donde se requiere ordenar dinámicamente los elementos.
